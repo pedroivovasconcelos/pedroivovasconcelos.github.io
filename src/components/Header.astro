@@ -8,12 +8,12 @@ interface Props {
 
 const { isErrorPage = false, lang = "en" } = Astro.props;
 const isPt = lang.startsWith("pt");
-const isRoot = Astro.url.pathname === "/" || Astro.url.pathname === "";
+const isRoot = ["/", "", "/pt-br/", "/pt-br"].includes(Astro.url.pathname);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={isPt ? "/pt-br/" : "/"} aria-label="Pedro Ivo Vasconcelos — Home">
+    <a class="brand" href={isPt ? "/pt-br/" : "/"} aria-label={isPt ? "Pedro Ivo Vasconcelos — Início" : "Pedro Ivo Vasconcelos — Home"}>
       <span class="brand-mark" aria-hidden="true">PI</span>
       <span>Pedro Ivo</span>
     </a>
@@ -21,7 +21,7 @@ const isRoot = Astro.url.pathname === "/" || Astro.url.pathname === "";
     {isErrorPage ? (
       <ThemeToggle />
     ) : (
-      <nav class="main-nav" aria-label="Main Navigation">
+      <nav class="main-nav" aria-label={isPt ? "Navegação principal" : "Main navigation"}>
         {isRoot ? (
           <>
             <a href="#sobre">{isPt ? "Sobre" : "About"}</a>
@@ -44,11 +44,11 @@ const isRoot = Astro.url.pathname === "/" || Astro.url.pathname === "";
           </>
         )}
 
-        <div class="lang-switch" aria-label="Language Switch">
+        <div class="lang-switch" aria-label={isPt ? "Idioma" : "Language"}>
           {isPt ? (
-            <a href="/" class="lang-btn" title="English Version">EN</a>
+            <a href="/" hreflang="en" lang="en" class="lang-btn" aria-label="English">EN</a>
           ) : (
-            <a href="/pt-br/" class="lang-btn" title="Versão em Português">PT</a>
+            <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" class="lang-btn" aria-label="Português">PT</a>
           )}
         </div>
 
