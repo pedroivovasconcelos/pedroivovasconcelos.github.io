@@ -35,7 +35,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
             </div>
           </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="/resume/">Ver Currículo / CV</a>
+            <a class="button button-primary" href="/resume/" hreflang="en">Ver currículo (EN)</a>
             <a class="button button-secondary" href="#projetos">Explorar Projetos</a>
             <a
               class="button button-secondary"
@@ -49,6 +49,61 @@ import ProjectCard from '../../components/ProjectCard.astro';
         </div>
 
         <StudioCard />
+      </div>
+    </section>
+
+    <!-- Projetos Section -->
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Projetos em Destaque</p>
+            <h2 id="projetos-title">Trabalhos selecionados</h2>
+          </div>
+          <p>
+            Experimente os projetos públicos e veja como cada um foi construído.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <ProjectCard
+            index="01"
+            type="Estúdio digital · Vitrine de projetos"
+            title="Quantorin AI"
+            description="Desenvolvi a vitrine pública que reúne as plataformas, experiências 3D e métodos do estúdio Quantorin."
+            linkHref="https://quantorin-ai.vercel.app/"
+            linkText="Abrir Quantorin AI"
+            featured={true}
+          />
+          <ProjectCard
+            index="02"
+            type="WebGL 3D · Plataforma de Jogos"
+            title="Work & Slop Games"
+            description="Desenvolvi um catálogo de jogos e experiências 3D que abrem no navegador, com controles específicos para cada experiência."
+            linkHref="https://workslop-games.vercel.app/"
+            linkText="Jogar Work & Slop"
+          />
+          <ProjectCard
+            index="03"
+            type="Simulação · Python Puro"
+            title="CCT World Engine"
+            description="Desenvolvi um motor em Python que simula órbitas e estações de forma reproduzível. O código e os testes mostram como a simulação funciona."
+            linkHref="https://github.com/pedroivovasconcelos/cct-world-engine"
+            linkText="Ver no GitHub"
+          />
+          <ProjectCard
+            index="04"
+            type="Inteligência Imobiliária · Decisão"
+            title="Dióio Real Estate OS"
+            description="Plataforma de inteligência imobiliária com comparador financeiro (CAIXA vs. Consórcio), Supabase SSR e modo demonstrativo isolado."
+            linkHref="https://dioio.vercel.app/"
+            linkText="Acesso Privado (Login Restrito)"
+          />
+        </div>
+
+        <div style="margin-top: 2.5rem; text-align: center;">
+          <a class="button button-primary" href="/projects/">Estudos de Caso e Arquitetura Detalhada →</a>
+        </div>
       </div>
     </section>
 
@@ -74,61 +129,6 @@ import ProjectCard from '../../components/ProjectCard.astro';
             <a class="button button-secondary" href="/experience/">Histórico Profissional →</a>
             <a class="button button-secondary" href="/skills/">Matriz de Competências →</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projetos Section -->
-    <section class="section" id="projetos" aria-labelledby="projetos-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Projetos em Destaque</p>
-            <h2 id="projetos-title">Sistemas Autônomos, Motores WebGL e Plataformas de Decisão.</h2>
-          </div>
-          <p>
-            Projetos reais com código aberto, validação por testes automatizados e deploy em produção.
-          </p>
-        </div>
-
-        <div class="project-grid">
-          <ProjectCard
-            index="01"
-            type="IA Aplicada · Plataforma de Agentes"
-            title="Quantorin AI"
-            description="Painel de controle para agentes autônomos e ferramentas criativas com Next.js 16 (Turbopack), Tailwind CSS e recibos imutáveis de execução."
-            linkHref="https://quantorin-ai.vercel.app/"
-            linkText="Abrir Quantorin AI"
-            featured={true}
-          />
-          <ProjectCard
-            index="02"
-            type="WebGL 3D · Plataforma de Jogos"
-            title="Work & Slop Games"
-            description="Hub de jogos 3D/2.5D no navegador com Babylon.js 9.20.0, HUD integrado, física arcade e mais de 259 testes automatizados."
-            linkHref="https://workslop-games.vercel.app/"
-            linkText="Jogar Work & Slop"
-          />
-          <ProjectCard
-            index="03"
-            type="Simulação · Python Puro"
-            title="CCT World Engine"
-            description="Motor determinístico de mecânica orbital e ciclos sazonais em Python 3.12, verificado com 201 suítes de teste pytest."
-            linkHref="https://github.com/pedroivovasconcelos/cct-world-engine"
-            linkText="Ver no GitHub"
-          />
-          <ProjectCard
-            index="04"
-            type="Inteligência Imobiliária · Decisão"
-            title="Dióio Real Estate OS"
-            description="Plataforma de inteligência imobiliária com comparador financeiro (CAIXA vs. Consórcio), Supabase SSR e modo demonstrativo isolado."
-            linkHref="https://dioio.vercel.app/"
-            linkText="Acesso Privado (Login Restrito)"
-          />
-        </div>
-
-        <div style="margin-top: 2.5rem; text-align: center;">
-          <a class="button button-primary" href="/projects/">Estudos de Caso e Arquitetura Detalhada →</a>
         </div>
       </div>
     </section>
