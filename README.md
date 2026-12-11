@@ -1,45 +1,42 @@
 # Portfólio pessoal
 
-Site estático de Pedro Ivo Vasconcelos reconstruído em Astro 5. A página apresenta produtos e áreas de atuação, inclui tema claro/escuro persistente, metadados estruturados, rota 404 e navegação com o `ClientRouter`/View Transitions do Astro.
-
-Este snapshot foi preparado para revisão no repositório público `pedroivovasconcelos/pedroivovasconcelos.github.io`. O domínio canônico configurado é `https://pedroivovasconcelos.github.io`. O GitHub ativou Pages automaticamente para esse nome reservado, mas o conteúdo Astro deste PR só pode ser publicado após merge em `main` ou despacho manual autorizado.
+Site estático de Pedro Ivo Vasconcelos feito em [Astro](https://astro.build/) 7 e publicado no GitHub Pages em `https://pedroivovasconcelos.github.io`. Ele tem rotas em inglês e uma página inicial em português (`/pt-br/`), tema claro/escuro persistente, metadados estruturados (SEO, `hreflang`, canonical), página 404 e navegação com o `ClientRouter`/View Transitions do Astro.
 
 ## Estrutura
 
-- `src/components/` — componentes Astro da página.
+- `src/pages/` — rotas: `index`, `about`, `experience`, `projects`, `skills`, `writing`, `resume`, `contact`, `404` e `pt-br/index`.
+- `src/components/` — componentes Astro (Header, Hero, Projects, ProjectCard, ThemeToggle etc.).
 - `src/layouts/Layout.astro` — shell, SEO, dados estruturados e ClientRouter.
 - `src/scripts/theme.js` — persistência e reidratação do tema após transições.
-- `src/pages/` — página inicial e erro 404.
+- `src/styles/global.css` — estilos globais.
 - `public/` — `robots.txt` e `sitemap.xml`.
-- `tests/` — verificação do artefato e testes empíricos de transição, tema e acessibilidade.
-- `SNAPSHOT_INVENTORY.md` — fronteira exata entre o conteúdo revisável e os artefatos locais excluídos.
+- `tests/` — três suítes `node:test`: `verify-build.mjs` (artefato compilado), `empirical-stress-test.mjs` (transições, tema e acessibilidade) e `repository-boundary.mjs` (fronteira do repositório público e actions fixadas por SHA).
+- `SNAPSHOT_INVENTORY.md` e `HANDOFF.md` — registro da revisão inicial do snapshot público (agosto de 2026).
 
 ## Desenvolvimento e validação
 
-Pré-requisito: Node.js 20 ou mais recente.
+Pré-requisito: Node.js 22.23.4 ou mais recente (exigência do Astro 7 no `package-lock.json`); o CI usa Node 24.
 
 ```bash
 npm ci
-npm run dev
+npm run dev       # servidor local
+npm run build     # gera dist/
+npm run preview   # serve dist/ localmente
+npm test          # roda as três suítes sobre o build existente
+npm run check     # build + testes (gate completo)
 ```
 
-Antes de qualquer publicação, execute o gate local completo:
+`npm run check` valida estrutura, metadados, acessibilidade básica, ClientRouter, persistência de tema e a fronteira do repositório no artefato compilado. Ele não substitui uma revisão visual em navegadores reais.
 
-```bash
-npm run check
-```
+## CI e publicação
 
-O comando gera o site estático em `dist/` e executa as duas suítes. Ele valida estrutura, metadados, acessibilidade básica, ClientRouter e persistência de tema no artefato compilado; não substitui uma revisão visual em navegadores reais.
+- `.github/workflows/quality.yml` (Site quality) executa `npm ci` e `npm run check` em pull requests e pushes para `main`, sem publicar nada.
+- `.github/workflows/deploy-pages.yml` (Deploy Astro site to Pages) monta, verifica e publica o `dist/` no GitHub Pages apenas em `push` para `main` ou `workflow_dispatch`; nunca em pull requests.
 
-## Publicação controlada
+Todas as actions externas estão fixadas por SHA, e o teste `repository-boundary.mjs` falha se alguma deixar de estar. Como um merge em `main` publica o site, revise conteúdo, links e privacidade antes de mesclar.
 
-O workflow `.github/workflows/quality.yml` continua executando `npm run check` em pull requests sem publicar nada. O workflow separado `.github/workflows/deploy-pages.yml` não responde a pull requests: ele monta e publica o artefato apenas em `push` para `main` ou `workflow_dispatch`. Portanto, enquanto este PR permanecer aberto, seu conteúdo não chega ao endereço público. Antes de merge ou despacho manual:
+## Privacidade
 
-1. confirmar que o endereço canônico, o sitemap e os links públicos estão corretos;
-2. revisar conteúdo e privacidade;
-3. revisar os gates do PR e as actions fixadas por SHA;
-4. autorizar explicitamente merge ou despacho manual e a consequente publicação.
+O site publica apenas informações profissionais públicas aprovadas pelo autor. Não inclua e-mail, telefone, endereço, credenciais, métricas privadas ou detalhes internos de infraestrutura sem aprovação explícita. Artefatos locais de orquestração (`.agents/`, `ORIGINAL_REQUEST.md`, `TEST_*.md`), `node_modules/`, `.astro/` e `dist/` ficam fora do Git (ver `.gitignore`).
 
-## Limites de privacidade
-
-O site não contém e-mail, telefone, localização, empregador, clientes, métricas ou links para repositórios privados. Qualquer novo conteúdo deve manter essa fronteira até aprovação explícita.
+Para agentes de código, veja [AGENTS.md](AGENTS.md).
