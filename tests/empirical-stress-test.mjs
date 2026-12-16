@@ -93,3 +93,14 @@ test('Empirical Stress Test 3: Accessibility Attributes (A11y)', async (t) => {
     assert.ok(globalCss.includes('animation-duration: 0.01ms !important'), 'prefers-reduced-motion media query must disable/reduce animations');
   });
 });
+
+test('public footer anchors target an element on every compiled page', () => {
+  const routes = ['index.html', 'pt-br/index.html', 'about/index.html', 'experience/index.html',
+    'projects/index.html', 'skills/index.html', 'resume/index.html', 'writing/index.html', 'contact/index.html'];
+  for (const route of routes) {
+    const html = fs.readFileSync(path.join(DIST_DIR, route), 'utf8');
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '';
+    assert.match(footer, /href="#conteudo"/, route);
+    assert.match(html, /id="conteudo"/, route);
+  }
+});
