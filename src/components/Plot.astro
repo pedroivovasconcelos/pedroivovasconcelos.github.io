@@ -1,0 +1,5 @@
+---
+import { plots } from '../data/plots.mjs';
+const { art } = Astro.props as { art: keyof typeof plots };
+---
+<svg class="plot" viewBox="0 0 320 160" aria-hidden="true" set:html={plots[art]()} />

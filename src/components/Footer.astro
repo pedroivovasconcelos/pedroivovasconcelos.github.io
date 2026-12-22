@@ -4,15 +4,19 @@ interface Props {
   lang?: string;
 }
 
-const { isErrorPage = false, lang = "en" } = Astro.props;
-const isPt = lang.startsWith("pt");
+const { isErrorPage = false, lang = 'en' } = Astro.props;
+const isPt = lang.startsWith('pt');
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© <span data-current-year>2026</span> Pedro Ivo Vasconcelos.</p>
+    <p>© <span data-current-year>2026</span> Pedro Ivo Vasconcelos</p>
     {!isErrorPage && (
-      <a href="#conteudo">{isPt ? "Voltar ao início" : "Back to top"} <span aria-hidden="true">↑</span></a>
+      <nav aria-label={isPt ? 'Rodapé' : 'Footer'}>
+        <a href="/skills/">{isPt ? 'Competências' : 'Skills'}</a>
+        <a href="/contact/">{isPt ? 'Contato' : 'Contact'}</a>
+        <a href="#conteudo">{isPt ? 'Voltar ao topo' : 'Back to top'}</a>
+      </nav>
     )}
   </div>
 </footer>

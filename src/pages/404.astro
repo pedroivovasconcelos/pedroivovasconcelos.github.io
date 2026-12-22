@@ -3,21 +3,20 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Página não encontrada — Pedro Ivo Vasconcelos"
-  description="A página solicitada não foi encontrada no portfólio de Pedro Ivo Vasconcelos."
+  title="Página não encontrada (404) | Pedro Ivo Vasconcelos"
+  description="Este endereço não existe no site de Pedro Ivo Vasconcelos."
   isErrorPage={true}
+  lang="pt-BR"
 >
   <main class="error-main" id="conteudo">
     <div class="container">
-      <section class="error-card" aria-labelledby="error-title">
-        <p class="error-code">Erro 404</p>
-        <h1 id="error-title">Essa rota ainda não existe.</h1>
-        <p>
-          O endereço pode ter mudado ou nunca ter feito parte deste portfólio.
-          A página inicial continua disponível.
-        </p>
-        <a class="button button-primary" href="/">Voltar para o início</a>
-      </section>
+      <h1>Página não encontrada</h1>
+      <p class="large">Erro 404: este endereço mudou ou nunca existiu. Volte ao início para encontrar o que procurava.</p>
+      <p lang="en">This page doesn’t exist. Go back to the home page to find your way.</p>
+      <div class="actions">
+        <a class="button button-primary" href="/pt-br/">Ir para o início</a>
+        <a class="button" href="/" lang="en">Go to the home page</a>
+      </div>
     </div>
   </main>
 </Layout>

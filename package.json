@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test tests/verify-build.mjs tests/empirical-stress-test.mjs tests/repository-boundary.mjs",
+    "test": "node --test tests/verify-build.mjs tests/empirical-stress-test.mjs tests/repository-boundary.mjs tests/content.mjs",
     "check": "npm run build && npm test"
   },
   "dependencies": {

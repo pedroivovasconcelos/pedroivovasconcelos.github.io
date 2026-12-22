@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = "Pedro Ivo Vasconcelos — Data Engineer specializing in Data Platforms, Reliability & Applied AI Systems. Data Platform Engineering at Playlist.",
+  description = "Pedro Ivo Vasconcelos is a data engineer on the Data Platform Engineering team at Playlist.",
   isErrorPage = false,
   lang = "en"
 } = Astro.props;
@@ -31,9 +31,12 @@ const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "" || Astro.
     <title>{title}</title>
     <meta name="description" content={description} />
     {isErrorPage && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0b1730" />
+    <meta name="theme-color" content="#e4eee9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d2429" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     {isHome && (
       <>
@@ -51,9 +54,12 @@ const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "" || Astro.
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content="https://pedroivovasconcelos.github.io/img/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card Metadata -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
@@ -115,7 +121,7 @@ const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "" || Astro.
     </script>
   </head>
   <body class={isErrorPage ? "error-page" : ""}>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">{isPt || isErrorPage ? "Pular para o conteúdo" : "Skip to content"}</a>
     <Header isErrorPage={isErrorPage} lang={lang} />
     <slot />
     <Footer isErrorPage={isErrorPage} lang={lang} />

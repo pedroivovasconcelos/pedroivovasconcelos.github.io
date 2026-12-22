@@ -6,54 +6,34 @@ interface Props {
   lang?: string;
 }
 
-const { isErrorPage = false, lang = "en" } = Astro.props;
-const isPt = lang.startsWith("pt");
-const isRoot = ["/", "", "/pt-br/", "/pt-br"].includes(Astro.url.pathname);
+const { isErrorPage = false, lang = 'en' } = Astro.props;
+const isPt = lang.startsWith('pt');
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const isRoot = ['/', '/pt-br/'].includes(here);
+const items = [
+  [isRoot ? '#projetos' : '/projects/', isPt ? 'Projetos' : 'Projects'],
+  ['/experience/', isPt ? 'Experiência' : 'Experience'],
+  ['/resume/', isPt ? 'Currículo' : 'Resume'],
+  ['/writing/', isPt ? 'Notas' : 'Notes'],
+  [isRoot ? '#sobre' : '/about/', isPt ? 'Sobre' : 'About'],
+];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={isPt ? "/pt-br/" : "/"} aria-label={isPt ? "Pedro Ivo Vasconcelos — Início" : "Pedro Ivo Vasconcelos — Home"}>
-      <span class="brand-mark" aria-hidden="true">PI</span>
-      <span>Pedro Ivo</span>
-    </a>
-
-    {isErrorPage ? (
-      <ThemeToggle />
-    ) : (
-      <nav class="main-nav" aria-label={isPt ? "Navegação principal" : "Main navigation"}>
-        {isRoot ? (
-          <>
-            <a href="#sobre">{isPt ? "Sobre" : "About"}</a>
-            <a href="#projetos">{isPt ? "Projetos" : "Projects"}</a>
-            <a href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
-            <a href="/skills/">{isPt ? "Competências" : "Skills"}</a>
-            <a href="/resume/">{isPt ? "Currículo" : "Resume"}</a>
-            <a href="/writing/">{isPt ? "Artigos" : "Writing"}</a>
-            <a href="#contato">{isPt ? "Contato" : "Contact"}</a>
-          </>
-        ) : (
-          <>
-            <a href="/">{isPt ? "Início" : "Home"}</a>
-            <a href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
-            <a href="/projects/">{isPt ? "Projetos" : "Projects"}</a>
-            <a href="/skills/">{isPt ? "Competências" : "Skills"}</a>
-            <a href="/resume/">{isPt ? "Currículo" : "Resume"}</a>
-            <a href="/writing/">{isPt ? "Artigos" : "Writing"}</a>
-            <a href="/contact/">{isPt ? "Contato" : "Contact"}</a>
-          </>
-        )}
-
-        <div class="lang-switch" aria-label={isPt ? "Idioma" : "Language"}>
-          {isPt ? (
-            <a href="/" hreflang="en" lang="en" class="lang-btn" aria-label="English">EN</a>
-          ) : (
-            <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" class="lang-btn" aria-label="Português">PT</a>
-          )}
-        </div>
-
-        <ThemeToggle />
+    <a class="brand" href={isPt ? '/pt-br/' : '/'} aria-label={isPt ? 'Pedro Ivo Vasconcelos, início' : 'Pedro Ivo Vasconcelos, home'}>Pedro Ivo</a>
+    {!isErrorPage && (
+      <nav class="main-nav" aria-label={isPt ? 'Navegação principal' : 'Main navigation'}>
+        {items.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}
       </nav>
     )}
+    <div class="header-tools">
+      {!isErrorPage && (
+        isPt
+          ? <a href="/" hreflang="en" lang="en">English</a>
+          : <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a>
+      )}
+      <ThemeToggle />
+    </div>
   </div>
 </header>
