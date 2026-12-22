@@ -65,7 +65,7 @@ export const home = {
     },
     early: {
       heading: 'Where it started',
-      lead: 'Public code from my engineering degree and first prototypes. The drawings show what each program computes.',
+      lead: 'Public code from my engineering degree and first prototypes. The drawings illustrate the idea behind each one; they are not measured data.',
       items: [
         { art: 'shower', name: 'Shower controller', text: 'The lab behind the chart at the top: a real-time loop in Python reading and driving a National Instruments board.', repo: 'laboratorio_de_controle_ii_chuveiro' },
         { art: 'ph', name: 'pH plant control', text: 'Notebooks that model a neutralisation plant and design digital controllers for it.', repo: 'controledigitalUFMG' },
@@ -149,7 +149,7 @@ export const home = {
     },
     early: {
       heading: 'Onde começou',
-      lead: 'Código público da faculdade e dos primeiros protótipos. Os desenhos mostram o que cada programa calcula.',
+      lead: 'Código público da faculdade e dos primeiros protótipos. Os desenhos ilustram a ideia de cada um; não são dados medidos.',
       items: [
         { art: 'shower', name: 'Controlador de chuveiro', text: 'O laboratório por trás do gráfico lá em cima: um laço em tempo real, em Python, que lê e aciona uma placa da National Instruments.', repo: 'laboratorio_de_controle_ii_chuveiro' },
         { art: 'ph', name: 'Controle de uma planta de pH', text: 'Cadernos que modelam uma planta de neutralização e projetam controladores digitais para ela.', repo: 'controledigitalUFMG' },

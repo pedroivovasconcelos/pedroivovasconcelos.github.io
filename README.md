@@ -7,7 +7,7 @@ Site estático de Pedro Ivo Vasconcelos feito em [Astro](https://astro.build/) 7
 - `src/pages/` — rotas: `index`, `about`, `experience`, `projects`, `skills`, `writing`, `resume`, `contact`, `404` e `pt-br/index`.
 - `src/components/` — componentes Astro. `Home.astro` desenha a página inicial nos dois idiomas.
 - `src/data/home.ts` — textos da página inicial em inglês e português, com a mesma estrutura.
-- `src/data/plots.mjs` — desenhos dos projetos antigos, calculados a partir da regra de cada programa (não são dados medidos).
+- `src/data/plots.mjs` — desenhos dos projetos antigos, ilustrações da ideia de cada programa (não são dados medidos).
 - `src/scripts/loop.js` — controlador de temperatura simulado no topo da página inicial.
 - `src/layouts/Layout.astro` — shell, SEO, dados estruturados e ClientRouter.
 - `src/scripts/theme.js` — persistência e reidratação do tema após transições.
