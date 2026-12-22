@@ -2,7 +2,7 @@
 *(Baseado no estudo de Nate Herk e referências de design editorial/Awwwards)*
 
 ## 1. Visão Geral
-Este documento traz as especificações de design para elevar o site `pedroivovasconcelos.github.io` (desenvolvido em Astro 5 com `ClientRouter` e View Transitions) de um site estático elegante para uma experiência editorial imersiva e de alto impacto visual.
+Este documento traz as especificações de design para elevar o site `pedroivovasconcelos.github.io` (desenvolvido em Astro 7 com `ClientRouter` e View Transitions) de um site estático elegante para uma experiência editorial imersiva e de alto impacto visual.
 
 ---
 
