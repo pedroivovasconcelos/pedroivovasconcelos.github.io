@@ -24,6 +24,6 @@ Esses itens continuam no diretório local de auditoria, mas não fazem parte do 
 
 ## Privacidade e publicação
 
-O site publica apenas o nome de Pedro, descrição profissional, projetos já públicos e o perfil público do LinkedIn. Não inclui e-mail, telefone, localização exata, empregador, clientes, métricas privadas, repositórios privados, credenciais ou detalhes internos de infraestrutura.
+O site publica apenas o nome de Pedro, descrição profissional, projetos já públicos e o perfil público do LinkedIn. Não inclui e-mail, telefone, localização exata, clientes, métricas privadas, repositórios privados, credenciais ou detalhes internos de infraestrutura.
 
 O repositório é público para revisão de código, mas isso não autoriza merge ou deploy. O workflow de Pages não executa em pull requests: somente um `push` em `main` após merge ou um despacho manual pode publicar. O GitHub ativou Pages automaticamente por este ser o repositório público reservado do usuário; o snapshot Astro permanece não publicado e merge ou despacho manual exigem decisão separada.
