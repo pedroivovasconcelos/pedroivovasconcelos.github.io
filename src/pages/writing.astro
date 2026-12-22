@@ -1,111 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const notes = [
+  ['Cutting Snowflake storage by about 60%', 'From CI&T', 'Warehouse storage grows quietly: long Time Travel windows on tables nobody restores, staging tables that keep fail-safe copies, clustering that does not match how people query.', 'Audit retention first, make staging tables transient, and cluster by the columns queries filter on.'],
+  ['Bringing PostgreSQL p95 latency to about 30 ms', 'From CI&T', 'Start with EXPLAIN (ANALYZE, BUFFERS) on the slow queries, not with new indexes. Partial and composite indexes, range partitions and autovacuum settings each fix a different problem.', 'An index that matches the filter beats one that covers every column.'],
+  ['Worlds that come out the same every time', 'From the world simulator', 'A simulator is only useful if you can go back. Fixed time steps, one seeded source of randomness and explicit state make a world you can replay, compare and test.', 'Treat randomness as an input, not as a side effect.'],
+  ['3D in the browser on an ordinary laptop', 'From Work & Slop Games', 'Most visitors do not have a graphics card. Counting draw calls and measuring frame times on integrated graphics tells you more than an average frame rate on a fast machine.', 'Set the budget on the slowest device you care about, then add detail.'],
+  ['Letting AI tools read production data', 'From work with MCP', 'The Model Context Protocol gives assistants a standard way to reach databases. The protocol is the easy part. The work is deciding what each identity may read and keeping a record of it.', 'Reuse the roles and masking you already trust instead of creating a new door.'],
+];
 ---
 
-<Layout title="Technical Writing & Architecture Notes — Pedro Ivo Vasconcelos" description="Technical executive summaries, architectural deep dives, and performance case studies by Pedro Ivo Vasconcelos on data platforms, query tuning, and applied AI.">
-  <main id="conteudo" class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
-    <div class="section-heading" style="margin-bottom: 2rem;">
-      <p class="eyebrow">Engineering Insights · Architecture Summaries</p>
-      <h1>Technical Writing & Architecture Notes</h1>
-      <p>
-        Deep dives into real-world database optimization, cloud warehouse storage efficiency, deterministic modeling, and agentic systems.
-      </p>
+<Layout title="Notes | Pedro Ivo Vasconcelos" description="Short engineering notes by Pedro Ivo Vasconcelos on Snowflake storage, PostgreSQL latency, simulation, browser 3D and AI access to data.">
+  <main id="conteudo" class="page container">
+    <div class="page-head">
+      <h1>Notes</h1>
+      <p class="large">Short summaries of things I learned the slow way. Longer articles may follow.</p>
     </div>
-
-    <div style="background: var(--surface-soft); border-left: 4px solid var(--accent); padding: 1.25rem 1.5rem; border-radius: var(--radius-md); margin-bottom: 3rem; max-width: 52rem;">
-      <strong style="color: var(--text); display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">
-        📌 Architecture Summaries & Technical Briefs · Resumos Técnicos de Arquitetura
-      </strong>
-      <p style="color: var(--text-soft); font-size: 0.9rem; margin: 0; line-height: 1.5;">
-        The entries below are concise executive summaries and architectural findings derived from verified production benchmarks and software systems. Complete long-form research papers and empirical datasets will be published as dedicated standalone articles as each peer-review cycle is finalized.
-      </p>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 2.5rem; max-width: 52rem;">
-      <!-- Article 1: Snowflake Cost & Storage -->
-      <article class="card" style="padding: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="eyebrow" style="color: var(--accent); margin: 0;">Cloud Data Warehousing · Cost Optimization</span>
-          <span class="tag" style="background: var(--surface-soft); color: var(--accent); font-weight: 600; font-size: 0.75rem;">Executive Summary / Resumo</span>
-        </div>
-        <h2 style="font-size: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem; color: var(--text);">
-          How We Cut Snowflake Cloud Storage by ~60% Through Clustering and Lifecycle Optimization
-        </h2>
-        <p style="color: var(--text-soft); line-height: 1.6; margin-bottom: 1.25rem;">
-          An empirical breakdown of storage bloat in analytical warehouses. Covers how redundant transient micro-partitions, unoptimized Time Travel retention windows, and missing clustering keys inflated monthly bills, and the exact governance strategy used to reclaim ~60% of cloud storage capacity at CI&T.
-        </p>
-        <div style="background: var(--surface-soft); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--text-soft);">
-          <strong>Key Takeaway:</strong> Auditing table fail-safe retention, converting staging tables to transient, and clustering by query prune paths yield immediate compound cost reductions without impacting query latency.
+    {notes.map(([title, from, text, take]) => (
+      <article class="entry">
+        <header><h2>{title}</h2><p>{from}</p></header>
+        <div class="entry-body">
+          <p>{text}</p>
+          <p><strong>{take}</strong></p>
         </div>
       </article>
-
-      <!-- Article 2: PostgreSQL Performance -->
-      <article class="card" style="padding: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="eyebrow" style="color: var(--accent); margin: 0;">Database Performance · Query Tuning</span>
-          <span class="tag" style="background: var(--surface-soft); color: var(--accent); font-weight: 600; font-size: 0.75rem;">Executive Summary / Resumo</span>
-        </div>
-        <h2 style="font-size: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem; color: var(--text);">
-          Bringing PostgreSQL p95 Query Latency Down to ~30ms: Indexing & Partitioning Realities
-        </h2>
-        <p style="color: var(--text-soft); line-height: 1.6; margin-bottom: 1.25rem;">
-          Investigating slow sequential scans and index bloat on high-write relational tables. Examines `EXPLAIN (ANALYZE, BUFFERS)` execution plans, partial composite index design, table range partitioning, and autovacuum tuning that brought 95th-percentile query response times from multi-second spikes down to ~30 milliseconds.
-        </p>
-        <div style="background: var(--surface-soft); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--text-soft);">
-          <strong>Key Takeaway:</strong> Indexes that match predicate selectivity rather than full-column coverage drastically shrink buffer cache footprint and eliminate sequential disk reads.
-        </div>
-      </article>
-
-      <!-- Article 3: Deterministic Simulation -->
-      <article class="card" style="padding: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="eyebrow" style="color: var(--accent); margin: 0;">Simulation · Systems Engineering</span>
-          <span class="tag" style="background: var(--surface-soft); color: var(--accent); font-weight: 600; font-size: 0.75rem;">Executive Summary / Resumo</span>
-        </div>
-        <h2 style="font-size: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem; color: var(--text);">
-          Deterministic Orbital Mechanics in Pure Python: Lessons from CCT World Engine
-        </h2>
-        <p style="color: var(--text-soft); line-height: 1.6; margin-bottom: 1.25rem;">
-          Building an orbital and seasonal simulation engine without floating-point drift across platforms. Details the implementation of Keplerian barycentric physics, multi-calendar synchronization, and pytest validation suites verifying astronomical ephemeris across millennial simulation scales.
-        </p>
-        <div style="background: var(--surface-soft); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--text-soft);">
-          <strong>Key Takeaway:</strong> Determinism is achieved by fixing time step discretizations and isolating transcendental float approximations into normalized unit intervals.
-        </div>
-      </article>
-
-      <!-- Article 4: WebGL Games & PostMessage SDK -->
-      <article class="card" style="padding: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="eyebrow" style="color: var(--accent); margin: 0;">Computer Graphics · Web Architecture</span>
-          <span class="tag" style="background: var(--surface-soft); color: var(--accent); font-weight: 600; font-size: 0.75rem;">Executive Summary / Resumo</span>
-        </div>
-        <h2 style="font-size: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem; color: var(--text);">
-          Building Zero-Friction WebGL 3D Games with Babylon.js and Isolated SDK Sandboxes
-        </h2>
-        <p style="color: var(--text-soft); line-height: 1.6; margin-bottom: 1.25rem;">
-          How Work & Slop Games delivers 11 browser-native 3D arcade games with zero layout friction. Highlights include 100dvh full-bleed canvas rendering, auto-hiding navigation bars, WebGL context loss recovery, and a strict postMessage isolation boundary that prevents game runtimes from leaking state to the host application.
-        </p>
-        <div style="background: var(--surface-soft); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--text-soft);">
-          <strong>Key Takeaway:</strong> Treating interactive canvas viewports as self-contained micro-applications with explicit message contracts eliminates DOM interference and ensures rock-solid 60 FPS performance.
-        </div>
-      </article>
-
-      <!-- Article 5: Model Context Protocol (MCP) -->
-      <article class="card" style="padding: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="eyebrow" style="color: var(--accent); margin: 0;">Applied AI · Agentic Protocols</span>
-          <span class="tag" style="background: var(--surface-soft); color: var(--accent); font-weight: 600; font-size: 0.75rem;">Executive Summary / Resumo</span>
-        </div>
-        <h2 style="font-size: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem; color: var(--text);">
-          Model Context Protocol (MCP) in Production: Bridging Agentic LLMs to Live Developer Toolchains
-        </h2>
-        <p style="color: var(--text-soft); line-height: 1.6; margin-bottom: 1.25rem;">
-          Moving beyond brittle custom function calling. Examines how the Model Context Protocol standardizes agent interaction with databases, Git repositories, and cloud control planes while enforcing fail-closed security gates, audit trails, and zero unauthorized state mutations.
-        </p>
-        <div style="background: var(--surface-soft); padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 0.9rem; color: var(--text-soft);">
-          <strong>Key Takeaway:</strong> Autonomous agents require protocol-level authorization boundaries and immutable audit logs before they can be safely trusted in production environments.
-        </div>
-      </article>
-    </div>
+    ))}
   </main>
 </Layout>

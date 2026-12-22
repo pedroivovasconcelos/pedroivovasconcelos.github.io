@@ -35,19 +35,18 @@ function getActiveTheme() {
 
 function updateToggleUI(theme) {
   const toggle = document.querySelector('[data-theme-toggle]');
-  const icon = document.querySelector('[data-theme-icon]');
   const isDark = theme === 'dark';
+  const isEnglish = document.documentElement.lang.startsWith('en');
+  const labels = isEnglish
+    ? { dark: 'Switch to dark theme', light: 'Switch to light theme' }
+    : { dark: 'Ativar tema escuro', light: 'Ativar tema claro' };
 
   if (toggle) {
     toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute(
       'aria-label',
-      isDark ? 'Ativar tema claro' : 'Ativar tema escuro'
+      isDark ? labels.light : labels.dark
     );
-  }
-
-  if (icon) {
-    icon.textContent = isDark ? '☀' : '◐';
   }
 }
 

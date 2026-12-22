@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from './Photo.astro';
+import Plot from './Plot.astro';
+import { home, links, type Lang } from '../data/home';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = home[lang];
+const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
+const enOnly = lang === 'pt' ? { hreflang: 'en' } : {};
+---
+
+<Layout title={c.title} description={c.description} lang={htmlLang}>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-loop data-labels={JSON.stringify(c.loop.labels)}>
+      <div class="container hero-copy">
+        <h1 id="hero-title">{c.hero.heading}</h1>
+        <p class="hero-lead">{c.hero.lead}</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projetos">{c.hero.projects}</a>
+          <a class="button" href="/resume/" {...enOnly}>{c.hero.resume}</a>
+        </div>
+      </div>
+      <canvas class="loop-chart" role="img" aria-label={c.loop.canvas}></canvas>
+      <div class="loop-panel">
+        <div class="container loop-controls">
+          <p>{c.loop.caption}</p>
+          <label class="loop-field">
+            <span>{c.loop.target} <output data-loop-target-out>38°C</output></span>
+            <input type="range" min="22" max="50" step="1" value="38" data-loop-target />
+          </label>
+          <label class="loop-field">
+            <span>{c.loop.gain}</span>
+            <input type="range" min="0" max="100" step="1" value="30" data-loop-gain />
+            <span class="loop-ends" aria-hidden="true"><span>{c.loop.calm}</span><span>{c.loop.nervous}</span></span>
+          </label>
+          <div class="loop-buttons">
+            <button type="button" class="button button-cold" data-loop-cold>{c.loop.cold}</button>
+            <button type="button" class="button button-quiet" data-loop-pause>{c.loop.labels.pause}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="heading">
+          <h2 id="projetos-title">{c.projects.heading}</h2>
+          <p>{c.projects.lead}</p>
+        </div>
+
+        <div class="games">
+          <div class="games-intro">
+            <h3>{c.projects.games.name}</h3>
+            <p>{c.projects.games.text}</p>
+            <a class="link" href={c.projects.games.href}>{c.projects.games.link}</a>
+          </div>
+          {c.projects.games.items.map((g, i) => (
+            <a class={`game game-${i + 1}`} href={g.href}>
+              <Photo img={g.img} alt={g.alt} small={'small' in g} sizes={i === 0 ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 40vw, 100vw'} />
+              <span class="game-label"><strong>{g.name}</strong> <span>{g.text}</span></span>
+            </a>
+          ))}
+        </div>
+
+        <div class="apps">
+          {c.projects.apps.map((a) => (
+            <article class={`app ${'wide' in a ? 'app-wide' : ''}`}>
+              <a class="app-shot" href={a.href} tabindex="-1" aria-hidden="true">
+                <Photo img={a.img} alt="" sizes="(min-width: 60rem) 55vw, 100vw" />
+              </a>
+              <h3>{a.name}</h3>
+              <p>{a.text}</p>
+              <a class="link" href={a.href}>{a.link}<span class="sr-only">: {a.name}</span></a>
+            </article>
+          ))}
+        </div>
+        <p class="studio-line">{c.projects.studio.text} <a class="link" href={c.projects.studio.href}>{c.projects.studio.link}</a></p>
+      </div>
+    </section>
+
+    <section class="section work" id="atuacao" aria-labelledby="atuacao-title">
+      <div class="container work-grid">
+        <div>
+          <h2 id="atuacao-title">{c.work.heading}</h2>
+          <p class="large">{c.work.lead}</p>
+          <p>{c.work.before}</p>
+          <a class="link" href="/experience/" {...enOnly}>{c.work.link}</a>
+        </div>
+        <dl>
+          {c.work.items.map((w) => (<div><dt>{w.name}</dt><dd>{w.text}</dd></div>))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="inicio-carreira" aria-labelledby="early-title">
+      <div class="container">
+        <div class="heading">
+          <h2 id="early-title">{c.early.heading}</h2>
+          <p>{c.early.lead}</p>
+        </div>
+        <ul class="early">
+          {c.early.items.map((e) => (
+            <li>
+              <a href={`${links.GITHUB}/${e.repo}`}>
+                <Plot art={e.art} />
+                <strong>{e.name}</strong>
+                <span>{e.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about-grid">
+        <img src="/img/pedro.webp" alt={c.about.photo} width="460" height="460" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="sobre-title">{c.about.heading}</h2>
+          {c.about.text.map((t, i) => <p class={i === 0 ? 'large' : ''}>{t}</p>)}
+          <a class="link" href="/about/" {...enOnly}>{c.about.link}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <h2 id="contato-title">{c.contact.heading}</h2>
+        <p class="large">{c.contact.text}</p>
+        <div class="actions">
+          <a class="button button-primary" href={links.LINKEDIN} rel="noopener noreferrer">{c.contact.linkedin}</a>
+          <a class="button" href={links.GITHUB} rel="noopener noreferrer">{c.contact.github}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../scripts/loop.js"></script>
+</Layout>

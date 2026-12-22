@@ -1,5 +1,7 @@
 # Handoff — Astro portfolio
 
+> **Atualização 22/12/2026:** histórico. Os PRs #1 a #5 foram mesclados, o site está publicado no GitHub Pages com Astro 7.5.2 e há três suítes de teste.
+
 Estado observado em 9 de agosto de 2026:
 
 - a migração para Astro 5 e ClientRouter está materialmente presente;
