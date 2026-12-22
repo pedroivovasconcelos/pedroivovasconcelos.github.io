@@ -1,5 +1,7 @@
 # Inventário do snapshot público
 
+> **Atualização 22/12/2026:** registro do primeiro PR. O site já está publicado e hoje cita empregadores (Playlist, CI&T).
+
 Revisado em 9 de agosto de 2026 para o primeiro pull request de `pedroivovasconcelos/pedroivovasconcelos.github.io`.
 
 ## Incluído
