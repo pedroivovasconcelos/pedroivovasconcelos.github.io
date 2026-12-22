@@ -68,7 +68,7 @@ test('Empirical Stress Test 3: Accessibility Attributes (A11y)', async (t) => {
     const html404 = fs.readFileSync(path.join(DIST_DIR, '404.html'), 'utf8');
 
     assert.ok(indexHtml.includes('aria-pressed="false"'), 'index.html theme toggle must have aria-pressed="false"');
-    assert.ok(indexHtml.includes('aria-label="Ativar tema escuro"'), 'index.html theme toggle must have aria-label');
+    assert.ok(indexHtml.includes('aria-label="Switch to dark theme"'), 'index.html theme toggle must have aria-label in English');
 
     assert.ok(html404.includes('aria-pressed="false"'), '404.html theme toggle must have aria-pressed="false"');
     assert.ok(html404.includes('aria-label="Ativar tema escuro"'), '404.html theme toggle must have aria-label');

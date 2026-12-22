@@ -13,46 +13,46 @@ const isRoot = ["/", "", "/pt-br/", "/pt-br"].includes(Astro.url.pathname);
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={isPt ? "/pt-br/" : "/"} aria-label={isPt ? "Pedro Ivo Vasconcelos — Início" : "Pedro Ivo Vasconcelos — Home"}>
+    <a class="brand" href={isPt ? "/pt-br/" : "/"}>
       <span class="brand-mark" aria-hidden="true">PI</span>
-      <span>Pedro Ivo</span>
+      <span class="brand-name">Pedro Ivo</span>
     </a>
 
     {isErrorPage ? (
-      <ThemeToggle />
+      <ThemeToggle lang={lang} />
     ) : (
       <nav class="main-nav" aria-label={isPt ? "Navegação principal" : "Main navigation"}>
         {isRoot ? (
           <>
-            <a href="#sobre">{isPt ? "Sobre" : "About"}</a>
+            <a class="nav-medium" href="#sobre">{isPt ? "Sobre" : "About"}</a>
             <a href="#projetos">{isPt ? "Projetos" : "Projects"}</a>
-            <a href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
-            <a href="/skills/">{isPt ? "Competências" : "Skills"}</a>
+            <a class="nav-wide" href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
+            <a class="nav-medium" href="/skills/">{isPt ? "Competências" : "Skills"}</a>
             <a href="/resume/">{isPt ? "Currículo" : "Resume"}</a>
             <a href="/writing/">{isPt ? "Artigos" : "Writing"}</a>
             <a href="#contato">{isPt ? "Contato" : "Contact"}</a>
           </>
         ) : (
           <>
-            <a href="/">{isPt ? "Início" : "Home"}</a>
-            <a href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
+            <a class="nav-medium" href="/">{isPt ? "Início" : "Home"}</a>
+            <a class="nav-wide" href="/experience/">{isPt ? "Experiência" : "Experience"}</a>
             <a href="/projects/">{isPt ? "Projetos" : "Projects"}</a>
-            <a href="/skills/">{isPt ? "Competências" : "Skills"}</a>
+            <a class="nav-medium" href="/skills/">{isPt ? "Competências" : "Skills"}</a>
             <a href="/resume/">{isPt ? "Currículo" : "Resume"}</a>
             <a href="/writing/">{isPt ? "Artigos" : "Writing"}</a>
             <a href="/contact/">{isPt ? "Contato" : "Contact"}</a>
           </>
         )}
 
-        <div class="lang-switch" aria-label={isPt ? "Idioma" : "Language"}>
+        <div class="lang-switch" role="group" aria-label={isPt ? "Idioma" : "Language"}>
           {isPt ? (
-            <a href="/" hreflang="en" lang="en" class="lang-btn" aria-label="English">EN</a>
+            <a href="/" hreflang="en" lang="en" class="lang-btn" aria-label="EN — English">EN</a>
           ) : (
-            <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" class="lang-btn" aria-label="Português">PT</a>
+            <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" class="lang-btn" aria-label="PT — Português">PT</a>
           )}
         </div>
 
-        <ThemeToggle />
+        <ThemeToggle lang={lang} />
       </nav>
     )}
   </div>

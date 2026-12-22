@@ -42,7 +42,7 @@ function updateToggleUI(theme) {
     toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute(
       'aria-label',
-      isDark ? 'Ativar tema claro' : 'Ativar tema escuro'
+      isDark ? toggle.dataset.labelToLight : toggle.dataset.labelToDark
     );
   }
 

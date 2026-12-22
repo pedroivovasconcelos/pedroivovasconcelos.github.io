@@ -1,12 +1,22 @@
 ---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+const isPt = lang.startsWith("pt");
+const toDark = isPt ? "Ativar tema escuro" : "Switch to dark theme";
+const toLight = isPt ? "Ativar tema claro" : "Switch to light theme";
 ---
 <button
   class="theme-toggle"
   type="button"
   data-theme-toggle
-  aria-label="Ativar tema escuro"
+  data-label-to-dark={toDark}
+  data-label-to-light={toLight}
+  aria-label={toDark}
   aria-pressed="false"
 >
-  <span class="theme-toggle-label">Tema</span>
+  <span class="theme-toggle-label">{isPt ? "Tema" : "Theme"}</span>
   <span class="theme-toggle-icon" data-theme-icon aria-hidden="true">◐</span>
 </button>

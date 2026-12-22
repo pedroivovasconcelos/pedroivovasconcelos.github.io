@@ -6,7 +6,7 @@
   --text: #0b1730;
   --text-soft: #526079;
   --line: #cfd8e8;
-  --accent: #2d6cff;
+  --accent: #245fe6;
   --accent-strong: #1247c9;
   --accent-soft: #dce7ff;
   --dark: #081226;
@@ -14,6 +14,9 @@
   --light-on-dark: #f7f9ff;
   --muted-on-dark: #aebbd1;
   --focus: #ffb648;
+  /* White text sits on these in both themes, so they do not follow --accent. */
+  --button: #245fe6;
+  --button-hover: #1247c9;
   --shadow: 0 24px 70px rgba(18, 49, 102, 0.14);
   --radius-lg: 2rem;
   --radius-md: 1.25rem;
@@ -45,7 +48,7 @@
   --text: #0b1730;
   --text-soft: #526079;
   --line: #cfd8e8;
-  --accent: #2d6cff;
+  --accent: #245fe6;
   --accent-strong: #1247c9;
   --accent-soft: #dce7ff;
   --shadow: 0 24px 70px rgba(18, 49, 102, 0.14);
@@ -314,10 +317,21 @@ h3 {
   font-style: italic;
 }
 
-.hero-actions {
+.hero-highlights {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions,
+.about-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
+}
+
+.about-actions {
+  margin-top: 1.5rem;
 }
 
 .button {
@@ -339,13 +353,13 @@ h3 {
 }
 
 .button-primary {
-  background: var(--accent);
+  background: var(--button);
   color: #ffffff;
   box-shadow: 0 12px 30px rgba(45, 108, 255, 0.24);
 }
 
 .button-primary:hover {
-  background: var(--accent-strong);
+  background: var(--button-hover);
 }
 
 .button-secondary {
@@ -480,6 +494,12 @@ h3 {
 .section-heading h2 {
   max-width: 13ch;
   margin-bottom: 0;
+}
+
+.section-heading h1 {
+  max-width: 16ch;
+  margin-bottom: 0;
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
 }
 
 .section-heading > p {
@@ -760,7 +780,7 @@ h3 {
     flex-wrap: wrap;
   }
 
-  .main-nav a:nth-of-type(3) {
+  .nav-wide {
     display: none;
   }
 
@@ -825,12 +845,17 @@ h3 {
     align-items: center;
   }
 
-  .brand > span:last-child {
-    display: none;
+  /* Hidden from view only: it is still the name of the home link. */
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .main-nav a:nth-of-type(1),
-  .main-nav a:nth-of-type(4) {
+  .nav-medium {
     display: none;
   }
 

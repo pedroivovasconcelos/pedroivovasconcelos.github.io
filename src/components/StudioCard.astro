@@ -1,20 +1,25 @@
 ---
+interface Props {
+  lang?: string;
+}
+
+const { lang = "en" } = Astro.props;
+const isPt = lang.startsWith("pt");
+const areas = isPt ? ["IA aplicada", "Automação", "Dados", "Produto"] : ["Applied AI", "Automation", "Data", "Product"];
 ---
 <aside class="studio-card" aria-labelledby="quantorin-title">
   <div class="studio-card-topline">
-    <span>Estúdio</span>
+    <span>{isPt ? "Estúdio" : "Studio"}</span>
     <span class="status-dot" aria-hidden="true"></span>
   </div>
   <p class="studio-monogram" aria-hidden="true">Q</p>
   <h2 id="quantorin-title">Quantorin</h2>
   <p>
-    O estúdio e guarda-chuva para experimentos, produtos e narrativas
-    digitais construídos com IA como parte do processo criativo e técnico.
+    {isPt
+      ? "O estúdio e guarda-chuva para experimentos, produtos e narrativas digitais construídos com IA como parte do processo criativo e técnico."
+      : "The studio and umbrella for digital experiments, products and narratives built with AI as part of the creative and technical process."}
   </p>
-  <ul class="tag-list" aria-label="Áreas da Quantorin">
-    <li>IA aplicada</li>
-    <li>Automação</li>
-    <li>Dados</li>
-    <li>Produto</li>
+  <ul class="tag-list" aria-label={isPt ? "Áreas da Quantorin" : "Quantorin areas"}>
+    {areas.map((area) => <li>{area}</li>)}
   </ul>
 </aside>
