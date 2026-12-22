@@ -56,8 +56,8 @@ const enOnly = lang === 'pt' ? { hreflang: 'en' } : {};
             <a class="link" href={c.projects.games.href}>{c.projects.games.link}</a>
           </div>
           {c.projects.games.items.map((g, i) => (
-            <a class={`game game-${i + 1}`} href={g.href}>
-              <Photo img={g.img} alt={g.alt} small={'small' in g} sizes={i === 0 ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 40vw, 100vw'} />
+            <a class={`game game-${i + 1}`} href={g.href} data-clip-card>
+              <Photo img={g.img} alt={g.alt} clip small={'small' in g} sizes={i === 0 ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 40vw, 100vw'} />
               <span class="game-label"><strong>{g.name}</strong> <span>{g.text}</span></span>
             </a>
           ))}
@@ -65,9 +65,9 @@ const enOnly = lang === 'pt' ? { hreflang: 'en' } : {};
 
         <div class="apps">
           {c.projects.apps.map((a) => (
-            <article class={`app ${'wide' in a ? 'app-wide' : ''}`}>
+            <article class={`app ${'wide' in a ? 'app-wide' : ''}`} data-clip-card>
               <a class="app-shot" href={a.href} tabindex="-1" aria-hidden="true">
-                <Photo img={a.img} alt="" sizes="(min-width: 60rem) 55vw, 100vw" />
+                <Photo img={a.img} alt="" clip={'clip' in a} sizes="(min-width: 60rem) 55vw, 100vw" />
               </a>
               <h3>{a.name}</h3>
               <p>{a.text}</p>
@@ -136,4 +136,5 @@ const enOnly = lang === 'pt' ? { hreflang: 'en' } : {};
     </section>
   </main>
   <script src="../scripts/loop.js"></script>
+  <script src="../scripts/clips.js"></script>
 </Layout>
