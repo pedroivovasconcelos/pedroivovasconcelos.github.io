@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
@@ -49,4 +49,20 @@ test('each image has alternative text and dimensions', () => {
       assert.match(tag, /\bheight="\d+"/, `${page}: ${tag}`);
     }
   }
+});
+
+test('each clip ships in both formats, stays light and has a still behind it', () => {
+  let count = 0;
+  for (const page of pages) {
+    for (const [, clip] of read(page).matchAll(/data-clip="([^"]+)"/g)) {
+      count += 1;
+      for (const type of ['webm', 'mp4']) {
+        const file = path.join(DIST, `${clip}.${type}`);
+        assert.ok(existsSync(file), `${page} points to missing ${clip}.${type}`);
+        assert.ok(statSync(file).size < 2_000_000, `${clip}.${type} is over 2 MB`);
+      }
+      assert.ok(existsSync(path.join(DIST, 'img', `${path.basename(clip)}-720.webp`)), `${clip} has no still`);
+    }
+  }
+  assert.ok(count > 0, 'no clips found');
 });

@@ -12,7 +12,7 @@ Site estático de Pedro Ivo Vasconcelos feito em [Astro](https://astro.build/) 7
 - `src/layouts/Layout.astro` — shell, SEO, dados estruturados e ClientRouter.
 - `src/scripts/theme.js` — persistência e reidratação do tema após transições.
 - `src/styles/global.css` — estilos globais.
-- `public/` — `robots.txt`, `sitemap.xml`, ícone, capturas reais dos projetos (`img/`) e a fonte Archivo (`fonts/`, licença SIL OFL 1.1).
+- `public/` — `robots.txt`, `sitemap.xml`, ícone, capturas reais dos projetos (`img/`), gravações curtas e sem som deles rodando (`clips/`, WebM e MP4 de até 5 s; a foto de `img/` é o primeiro quadro) e a fonte Archivo (`fonts/`, licença SIL OFL 1.1).
 - `tests/` — quatro suítes `node:test`: `verify-build.mjs` (artefato compilado), `empirical-stress-test.mjs` (transições, tema e acessibilidade), `repository-boundary.mjs` (fronteira do repositório público e actions fixadas por SHA) e `content.mjs` (arquivos referenciados, imagens e links apenas para repositórios públicos).
 - `SNAPSHOT_INVENTORY.md` e `HANDOFF.md` — registro da revisão inicial do snapshot público (agosto de 2026).
 
